@@ -1,0 +1,70 @@
+{
+  "dataset": {
+    "total_hourly_rows": 23952,
+    "train_rows": 17376,
+    "val_rows": 2880,
+    "test_origins": 153,
+    "test_hours": 3672,
+    "test_start": "2025-05-01 00:00:00",
+    "test_end": "2025-09-30 23:00:00"
+  },
+  "validation_calibration": {
+    "naive_val_rmse": 1.3095,
+    "model_val_rmse": {
+      "LightGBM": 0.777,
+      "Kronos": 2.6664
+    },
+    "calibrated_ensemble_weights": {
+      "LightGBM": 1.0,
+      "Kronos": 0.0
+    }
+  },
+  "overall_metrics": {
+    "SeasonalNaive_24h": {
+      "mae": 0.720714543164488,
+      "rmse": 1.3619284822656157,
+      "mape_pct": 26.33041111377067,
+      "smape_pct": 23.725128320533077,
+      "directional_acc_step_pct": 83.49223644783437,
+      "directional_acc_vs_24h_pct": 8.986928104575163
+    },
+    "LightGBM": {
+      "mae": 0.559683590572733,
+      "rmse": 0.9222894677984756,
+      "mape_pct": 24.957985584228748,
+      "smape_pct": 18.8788210323109,
+      "directional_acc_step_pct": 78.26205393625715,
+      "directional_acc_vs_24h_pct": 64.92374727668845
+    },
+    "Ensemble": {
+      "mae": 0.559683590572733,
+      "rmse": 0.9222894677984756,
+      "mape_pct": 24.957985584228748,
+      "smape_pct": 18.8788210323109,
+      "directional_acc_step_pct": 78.26205393625715,
+      "directional_acc_vs_24h_pct": 64.92374727668845
+    },
+    "Kronos": {
+      "mae": 4.075865254898461,
+      "rmse": 4.9950462619265705,
+      "mape_pct": 201.0631493019847,
+      "smape_pct": 76.31145934503827,
+      "directional_acc_step_pct": 44.53827295014982,
+      "directional_acc_vs_24h_pct": 47.739651416122
+    }
+  },
+  "trader_agent_signal_counts": {
+    "PRICE_LIKELY_TO_RISE": 76,
+    "PRICE_LIKELY_TO_FALL": 36,
+    "NO_STRONG_SIGNAL": 28,
+    "HIGH_UNCERTAINTY_CAUTION": 13
+  },
+  "bess_arbitrage_backtest": {
+    "total_days": 153,
+    "active_trade_days": 153,
+    "total_agent_pnl_rs": 3548368.21,
+    "total_naive_pnl_rs": 1232942.08,
+    "win_rate_pct": 100.0,
+    "avg_daily_pnl_rs": 23191.95
+  }
+}
