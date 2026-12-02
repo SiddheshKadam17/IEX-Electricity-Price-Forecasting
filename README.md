@@ -6,6 +6,22 @@ It synchronizes historical IEX 15-minute market clearing data (**DAM, GDAM, RTM*
 
 ---
 
+## Dashboard Preview
+
+### Trader Agent Decision Desk & Simulated 1 MWh Storage Arbitrage PnL
+![Trader Agent Desk](docs/trader_agent_desk.jpg)
+![BESS Arbitrage PnL](docs/bess_arbitrage_pnl.png)
+
+### Model Benchmark & Gain Feature Importances
+![Model Benchmark](docs/model_benchmark.png)
+![Error Comparison and Feature Importance](docs/model_feature_importance.png)
+
+### Volatility, Regime & Multi-Source Exogenous Explorer
+![Regime Diagnostics](docs/regime_diagnostics.png)
+![Multi-Source Explorer](docs/multisource_explorer.png)
+
+---
+
 ## System Architecture (5 Layers)
 
 1. **Data Ingestion Layer (`src/data/`)**
