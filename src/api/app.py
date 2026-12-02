@@ -51,6 +51,20 @@ def _load_test_predictions() -> pd.DataFrame:
     return df
 
 
+@app.get("/")
+def root() -> dict[str, Any]:
+    return {
+        "service": "IEX Electricity Price Forecasting & Trader Agent API",
+        "endpoints": {
+            "docs": "/docs",
+            "health": "/health",
+            "benchmark": "/models/benchmark",
+            "trader_signal": "/trader-signal",
+        },
+        "note": "For visual charts and the Trader Desk UI, run `python -m streamlit run dashboard/app.py`.",
+    }
+
+
 @app.get("/health")
 def health() -> dict[str, Any]:
     return {
@@ -85,7 +99,13 @@ def get_trader_signal(
         raise HTTPException(status_code=404, detail="No forecast origins available.")
 
     if origin_date:
-        target = pd.Timestamp(origin_date)
+        try:
+            target = pd.Timestamp(origin_date)
+        except Exception as exc:
+            raise HTTPException(
+                status_code=400,
+                detail=f"Invalid origin_date '{origin_date}'. Use YYYY-MM-DD (e.g., 2025-09-29).",
+            ) from exc
         matches = [o for o in origins if o.date() == target.date() or o == target]
         chosen_origin = matches[0] if matches else min(origins, key=lambda o: abs(o - target))
     else:

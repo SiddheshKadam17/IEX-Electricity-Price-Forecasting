@@ -50,10 +50,10 @@ python -m src.run_pipeline
 python -m pytest -v
 
 # 4. Launch FastAPI service
-uvicorn src.api.app:app --reload
+python -m uvicorn src.api.app:app --reload
 
 # 5. Launch Streamlit dashboard
-streamlit run dashboard/app.py
+python -m streamlit run dashboard/app.py
 ```
 
 ---
